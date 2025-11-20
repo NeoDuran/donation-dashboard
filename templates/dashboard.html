@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기부금 대시보드</title>
+
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js 라이브러리 (그래프 시각화) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- 메인 컨테이너 -->
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="header-content">
+                <img src="{{ url_for('static', filename='images/mcqueen.png') }}" alt="맥퀸쌤" class="header-logo">
+                <div class="header-text">
+                    <h1>맥퀸쌤 스터디 기부금 대시보드</h1>
+                    <p class="subtitle">❤️ 심장병 어린이 돕기 실시간 기부 현황</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 총 누적 금액 카드 -->
+        <section class="total-section">
+            <div class="card total-card">
+                <h2>총 누적 기부금</h2>
+                <div class="total-amount" id="totalAmount">
+                    <!-- JavaScript로 데이터 로드 예정 -->
+                    로딩 중...
+                </div>
+            </div>
+        </section>
+
+        <!-- 월별 기부 추이 그래프 -->
+        <section class="chart-section">
+            <div class="card">
+                <h2>월별 기부 추이</h2>
+                <div class="chart-container">
+                    <!-- Canvas 요소에 Chart.js로 그래프 렌더링 -->
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 최근 기부 내역 테이블 -->
+        <section class="recent-section">
+            <div class="card">
+                <h2 id="recentTitle">최근 기부 내역</h2>
+                <div class="table-container">
+                    <table id="recentTable">
+                        <thead>
+                            <tr>
+                                <th>날짜</th>
+                                <th>이름</th>
+                                <th>금액</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTableBody">
+                            <!-- JavaScript로 데이터 로드 예정 -->
+                            <tr>
+                                <td colspan="3" class="loading">로딩 중...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p>마지막 업데이트: <span id="lastUpdate">-</span></p>
+            <p>30초마다 자동 새로고침됩니다.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript 파일 연결 -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
